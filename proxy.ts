@@ -9,14 +9,18 @@ export function proxy(request: NextRequest) {
   const { nextUrl } = request;
   const host = request.headers.get("host") ?? "";
   const path = nextUrl.pathname;
+  // Behind nginx, request.url is the internal address (localhost:3000), so build public URLs from the headers.
+  const proto = request.headers.get("x-forwarded-proto") ?? nextUrl.protocol.replace(":", "");
+  const redirectTo = (h: string, p: string) => NextResponse.redirect(`${proto}://${h}${p}${nextUrl.search}`, 308);
 
   if (host.startsWith("games.")) {
-    if (path === "/") return NextResponse.rewrite(new URL("/games", request.url));
-    if (path === "/games" || path.startsWith("/games/")) {
+    if (path === "/") {
       const url = nextUrl.clone();
-      url.host = host;
-      url.pathname = "/";
-      return NextResponse.redirect(url, 308);
+      url.pathname = "/games";
+      return NextResponse.rewrite(url);
+    }
+    if (path === "/games" || path.startsWith("/games/")) {
+      return redirectTo(host, "/");
     }
     // Static files (public/), the contact form's API, and the image optimizer stay reachable.
     const isAsset = /\.[a-z0-9]+$/i.test(path) && path !== "/sitemap.xml";
@@ -25,10 +29,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (path === "/games" || path.startsWith("/games/")) {
-    const url = nextUrl.clone();
-    url.host = `games.${host.replace(/^www\./, "")}`;
-    url.pathname = path.replace(/^\/games/, "") || "/";
-    return NextResponse.redirect(url, 308);
+    return redirectTo(`games.${host.replace(/^www\./, "")}`, path.replace(/^\/games/, "") || "/");
   }
   return NextResponse.next();
 }
