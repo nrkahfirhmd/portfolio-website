@@ -1,0 +1,18 @@
+/* Glass tokens shared by /games and the game devlogs. Same glass as the
+   header nav pill (home.css .gh-nav), so these pages match the site. */
+.gs,
+.st-glass {
+  --gs-glass: light-dark(rgb(244 244 247 / 0.68), rgb(24 24 29 / 0.78));
+  --gs-glass-strong: light-dark(rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.12));
+  --gs-edge: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.12));
+  --gs-ring: light-dark(rgb(15 15 20 / 0.08), rgb(0 0 0 / 0.45));
+  --gs-shine: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.08));
+  --gs-shadow: light-dark(rgb(15 15 20 / 0.2), rgb(0 0 0 / 0.7));
+  --gs-lift: light-dark(rgb(15 15 20 / 0.08), rgb(0 0 0 / 0.35));
+  --gs-label: light-dark(var(--primitive-color-zinc-700), var(--primitive-color-zinc-300));
+  --gs-page: light-dark(var(--primitive-color-ink-100), var(--primitive-color-ink-950));
+  /* The home page's green (home.css --gh-accent): hover text, focus, awards. */
+  --gs-accent: light-dark(var(--primitive-color-green-700), var(--primitive-color-green-400));
+  --gs-radius: 12px;
+  --gs-radius-inner: 8px;
+}

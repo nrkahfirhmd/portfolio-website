@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PERSON } from "@/content/site";
+import { ThemeToggle } from "./theme-toggle";
 import { WorkWithMeButton } from "./work-with-me";
 
 const NAV = [
@@ -47,7 +48,10 @@ export function SiteHeader({ active }: { active?: NavHref }) {
         ))}
       </nav>
 
-      <WorkWithMeButton />
+      <div className="gh-header-actions">
+        <ThemeToggle />
+        <WorkWithMeButton />
+      </div>
     </header>
   );
 }

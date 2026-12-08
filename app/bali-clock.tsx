@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 
 const FALLBACK = { city: "Bali", timeZone: "Asia/Makassar" };
 
-function makeFormatter(timeZone: string) {
+function makeFormatter(timeZone: string, seconds: boolean) {
   // Throws on an invalid IANA zone: that's the validation.
   return new Intl.DateTimeFormat("en-GB", {
     timeZone,
     hour: "2-digit",
     minute: "2-digit",
+    second: seconds ? "2-digit" : undefined,
     hour12: false,
   });
 }
@@ -36,12 +37,12 @@ function findZone(query: string) {
 }
 
 /** Live clock for a typed city, falling back to Bali; shows --:-- until mounted to avoid a hydration mismatch. */
-export function BaliClock() {
+export function BaliClock({ seconds = false }: { seconds?: boolean }) {
   const [target, setTarget] = useState(FALLBACK);
   const [value, setValue] = useState(FALLBACK.city);
   const [time, setTime] = useState<string | null>(null);
 
-  const fmt = useMemo(() => makeFormatter(target.timeZone), [target.timeZone]);
+  const fmt = useMemo(() => makeFormatter(target.timeZone, seconds), [target.timeZone, seconds]);
 
   useEffect(() => {
     const tick = () => {
@@ -50,9 +51,9 @@ export function BaliClock() {
       document.documentElement.dataset.daypart = daypart(Number(text.slice(0, 2)));
     };
     tick();
-    const id = setInterval(tick, 30_000);
+    const id = setInterval(tick, seconds ? 1_000 : 30_000);
     return () => clearInterval(id);
-  }, [fmt]);
+  }, [fmt, seconds]);
 
   function commit() {
     const resolved = findZone(value) ?? FALLBACK;
@@ -72,7 +73,7 @@ export function BaliClock() {
         title="Type a city, Enter to confirm"
         aria-label="Change displayed city"
       />
-      <span>{time ?? "--:--"}</span>
+      <span>{time ?? (seconds ? "--:--:--" : "--:--")}</span>
     </span>
   );
 }

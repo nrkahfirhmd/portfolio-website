@@ -429,11 +429,118 @@ export const GAMES = {
   description:
     "Games by Kahfi Rahmada with Batang Kayu Studio: stealth comedy, crowd-spotting puzzles, and whatever's next in the forge.",
   role: "Founder",
+  /** Extra contacts in the /games Socials card (beside GitHub and LinkedIn). */
+  discord: { username: "sakyta_", url: "https://discord.com/users/444103380353417232" },
+  cv: "/Kahfi Rahmada - CV Game Design.pdf",
+  /** /games order, most featured first, by slug; unlisted games follow, newest first. */
+  order: ["whitejack", "body-count", "green-sapphire", "warnet", "pakem-unbound", "dont-let-anyone-win"],
+  /** Get a "Featured" chip on /games. */
+  featured: ["whitejack", "body-count"],
+  /** Instagram account for the video essays, shown on /games. */
+  videoEssays: {
+    handle: "@playdissected",
+    url: "https://www.instagram.com/playdissected/",
+    /** Every reel, most-viewed first; covers and `views` scraped from the Instagram reels grid on 8 Dec 2026. */
+    reels: [
+      { url: "https://www.instagram.com/reel/DgPoV7GzVbk/", cover: "/project-media/IG/DgPoV7GzVbk.webp", views: "182K", about: "Why the GTA 6 locked-weapons rumor is a clash of gameplay pillars" },
+      { url: "https://www.instagram.com/reel/DgRgSdchi_b/", cover: "/project-media/IG/DgRgSdchi_b.webp", views: "31.3K", about: "RDR2's Honor system versus GTA 6's Irredeemable status" },
+      { url: "https://www.instagram.com/reel/DghQxrXhEED/", cover: "/project-media/IG/DghQxrXhEED.webp", views: "26.2K", about: "Why Valorant holds the sound on your fourth kill" },
+      { url: "https://www.instagram.com/reel/DgkO_Z1hAPr/", cover: "/project-media/IG/DgkO_Z1hAPr.webp", views: "8.5K", about: "How Hollow Knight's weightless sword still feels heavy" },
+      { url: "https://www.instagram.com/reel/Dge8p1Nh9pr/", cover: "/project-media/IG/Dge8p1Nh9pr.webp", views: "8.4K", about: "Player agency in GTA VI: choices that make you think before you press" },
+      { url: "https://www.instagram.com/reel/DgUXNLWBBAQ/", cover: "/project-media/IG/DgUXNLWBBAQ.webp", views: "3.7K", about: "Balatro is a calculator given juice: visuals, audio, and haptics" },
+      { url: "https://www.instagram.com/reel/DgNOlFLhddt/", cover: "/project-media/IG/DgNOlFLhddt.webp", views: "3.4K", about: "Rules, core loop, and flow: what makes a game hard to put down" },
+      { url: "https://www.instagram.com/reel/Dgo9sGYBrFy/", cover: "/project-media/IG/Dgo9sGYBrFy.webp", views: "3K", about: "Vertical slices: why E3 demos look finished when only one level is" },
+      { url: "https://www.instagram.com/reel/DgYsBk0BJVT/", cover: "/project-media/IG/DgYsBk0BJVT.webp", views: "2.5K", about: "Player motivation: different players, different ways to play" },
+      { url: "https://www.instagram.com/reel/DgcvfV0h8lr/", cover: "/project-media/IG/DgcvfV0h8lr.webp", views: "2.1K", about: "Character design is the reason behind a character's gameplay" },
+      { url: "https://www.instagram.com/reel/DgmaaWpBfYf/", cover: "/project-media/IG/DgmaaWpBfYf.webp", views: "1.4K", about: "Paper prototypes test rules, digital prototypes test feel" },
+      { url: "https://www.instagram.com/reel/DgW8gPth4Yp/", cover: "/project-media/IG/DgW8gPth4Yp.webp", views: "386", about: "The MDA framework through Among Us: no rule says lie, yet everyone does" },
+    ],
+    /** The channel's case-study sheet, same shape as a game's `sheet`. */
+    study: {
+      name: "Playdissected",
+      genre: "Game design video essays",
+      hook: "Short videos that break down and explain the game design in a game, and introduce game design in general",
+      blurb:
+        "Playdissected is my Instagram and YouTube channel for game design video essays. Each video picks a single choice in a well-known game, like a locked-weapons rumor, an honor system, or a sound cue, and unpacks the design logic behind it in under 3 minutes.",
+      role: "Researcher, writer, and editor: I research, script, and cut every video myself.",
+      contribution: [
+        { title: "One question per video", body: "Every video starts from a single question about a design choice and answers it with the game's own systems, not opinion." },
+        { title: "Systems, not reviews", body: "I compare how games solve the same problem, such as RDR2's Honor system against GTA 6's Irredeemable status, so the lesson carries beyond one title." },
+        { title: "Written for short video", body: "Scripts are cut to the one idea a viewer can hold in under 3 minutes, with the payoff placed where people would otherwise swipe away." },
+        { title: "Learning in public", body: "It's my way of sharing knowledge while also deepening my own. I study a design, experiment with mechanics and core loops, then explain what I learned." },
+      ],
+      technical: [
+        { title: "Design vocabulary", body: "Pillars, core loops, feedback, and player motivation are the tools each video uses to explain what a mechanic is for." },
+        { title: "Engagement over views", body: "The top reel passed 182K views, but I judge a video by its engagement and reach, not by views alone." },
+      ],
+      learned:
+        "Explaining a game design choice in under 3 minutes forces me to find its real purpose. If I can't say it simply, I haven't understood it yet, and that habit carries straight back into the games I design.",
+    },
+  },
+  /** Engines and languages, in the /games sidebar. */
+  toolkit: ["Unity", "Godot"],
   summary:
-    "Game Designer who builds what he designs. I bridge systems thinking, rapid prototyping, and player feel.",
+    "Game Designer who builds the games I design. I bridge systems thinking, rapid prototyping, and player feel.",
   libraryHeading: "Library",
   /** Last line of the credits footer. */
   thanks: "Thanks for playing.",
+  /** The About sheet on /games: /about, told for the games industry. "**bold**" works in `bio`. */
+  about: {
+    place: "Game Designer & Developer",
+    lead: "I want to make games that stay with people long after they stop playing.",
+    stats: [
+      { value: "6", label: "games shipped", note: "in 2026" },
+      { value: "#4", label: "in Core Loop", note: "Body Count, judged 3.909" },
+      { value: "1st", label: "Community Choice", note: "WhiteJack, GGG Jam" },
+    ],
+    bio: [
+      "I'm Kahfi Rahmada, a game designer who builds the games I design. I founded **Batang Kayu Studio**, and I'm the **lead game designer on Project Akar Fehu**, a narrative-driven puzzle game for Steam, built in Unity by a team of twelve.",
+      "The studio grew out of game jams. In 2026 I shipped six games, from **WarNet**, a stealth comedy for GameSeed made by a team of eight (Top 90), to **Body Count**, which placed **6th of 42** at Very Disco Game Jam and 4th in Core Loop. Four of the six I made solo; one of them, **WhiteJack**, built in a week, won **1st overall** at GGG Jam, plus Community Choice and Best Art & Audio.",
+      "I bridge **systems thinking, rapid prototyping, and player feel**. I studied Informatics with a major in Artificial Intelligence and build iOS products at the Apple Developer Academy @ BINUS, Bali, so I can take a design from the document to a playable build.",
+      "Right now, I'm also **deepening my knowledge of game design** while experimenting with a bunch of mechanics and core loops. After I learn something, I want to share it through **short-form video on Instagram and YouTube**.",
+      "Next, I'm looking to join a game team as a **game designer or game developer**.",
+    ],
+    /** Newest roles, from the game design CV; shown as a timeline. */
+    experience: [
+      {
+        org: "Batang Kayu Studio",
+        role: "Founder & Lead Game Designer",
+        type: "Independent Game Studio",
+        when: "June 2026 – Present",
+        summary: "Founded the studio from the WarNet team after GameSeed 2026, and lead game design on its first full-scale game, Project Akar Fehu, with a team of 12.",
+      },
+      {
+        org: "Apple Developer Academy @ BINUS, Bali",
+        role: "Game Developer",
+        type: "Kuta, Bali",
+        when: "March 2026 – Present",
+        summary: "Building through Challenge Based Learning: Green Sapphire solo, and Body Count with a team of 4, which placed 6th of 42.",
+      },
+    ],
+    valuesTitle: "How I design and build games",
+    values: [
+      {
+        number: "01",
+        title: "Read the theme as a premise",
+        body: "A theme is a question to answer, not a word to put on screen. I look for the angle that turns it into a rule the player plays by: \"Overpowered\" became a deck too strong to play, and \"Lucky Number\" a lottery nobody is allowed to win.",
+      },
+      {
+        number: "02",
+        title: "Design into code",
+        body: "A design only counts once it's playable. I break an idea into a few systems a team can build, then stay with it from the design document into the build, explaining it until everyone plays the same game in their head. On WarNet, that was most of my month.",
+      },
+      {
+        number: "03",
+        title: "Playtest, then change",
+        body: "Players show what the design actually does, so I trust what they do over what I planned. When no one got past WhiteJack's first boss, I added recovery between encounters; when Body Count's target prompt slowed players down, we turned a sentence into four slots.",
+      },
+      {
+        number: "04",
+        title: "Curiosity and ownership",
+        body: "Great games come from teams who genuinely love making them. Whether it's a one-week jam or a full-scale game, I bring curiosity to every idea and ownership of whatever part I take on, from the first prototype to the shipped build.",
+      },
+    ],
+  },
 };
 
 export const STUDIO = {
@@ -444,7 +551,8 @@ export const STUDIO = {
 // The library, oldest to newest. `kind` is "game" (default), "art", "video",
 // or "music". Media: `cover` (image / poster / album art) sits in front,
 // `bg` behind it blurred (without a `bg`, the cover is blurred in instead),
-// plus `video` and `audio`. Two tile shapes: square (the default) and
+// plus `video` and `audio`. `shots` (screenshots) and `hook` (a one-line
+// headline) are for /games. Two tile shapes: square (the default) and
 // `wide: true`, where the front shows on a screen. A `locked` entry always
 // sits last.
 export const STAGES: Stage[] = [
@@ -452,27 +560,45 @@ export const STAGES: Stage[] = [
     id: "1-1",
     slug: "warnet",
     name: "WarNet: War on The Bandwidth",
+    hook: "A Stealth Comedy in an Early-2000s Internet Café",
     blurb:
-      "A comedy stealth sim set in an early-2000s Indonesian internet café. Look busy, manage the chaos around you, and sneak a huge download to 100% before the operator catches on.",
+      "It's the early 2000s, the warnet is packed, and you've just started the biggest download of your life. Turn between your screen and the people around you: look busy, handle the friends and strangers who won't leave you alone, and hack your way out when the operator gets suspicious. Hit 100% before your billing time runs out, or before he works out who's eating all the bandwidth.",
     genre: "Stealth / Survival",
     engine: "Unity",
     platforms: "Browser, Windows, macOS",
     role: "Game Designer & Programmer",
     team: "Team of 8",
     jam: "GameSeed 2026 · themes \"So Absurd, It's Cool\", \"Childhood Dreams\", and \"Meme Driven\"",
-    award: "Top 90 out of 235",
+    award: "Top 90",
     status: "Done",
     year: "Jun - Jul 2026",
     cover: "/project-media/GD/warnet_cover.png",
+    video: "/project-media/GD/warnet_gameplay.mp4",
+    shots: ["/project-media/GD/warnet_ss.webp"],
     wide: true,
     play: "https://batangkayu.itch.io/237-warnet-tunggu-aku-buat-game-nanti-pc",
+    sheet: {
+      role: "I broke the premise down into systems the team of eight could build, and spent much of the month explaining that design while we built it.",
+      contribution: [
+        { title: "Three pillars", body: "Turned \"don't get caught while downloading\" into random events, side tasks, and abilities: one obstacle and two ways around it." },
+        { title: "NPC lore", body: "Wrote 10 NPCs with backstories so the event and dialogue writers had lore to pull from; 7 made it into the game." },
+        { title: "Design board", body: "Kept the kanban priorities, UI references, terminal commands, and full gameplay flow on one FigJam board." },
+      ],
+      technical: [
+        { title: "Suspicion meter", body: "The operator doesn't patrol. He gets suspicious, and the meter shows how close he is to catching you." },
+        { title: "Four views, one seat", body: "You never leave the PC: turn between your screen, your left, your back, and your right to handle events while the download runs." },
+      ],
+      learned: "Time ran out before the list did, and we cut deep into random events, side tasks, and 3 of the 10 NPCs. A polished design doc means little if most of it gets left on the table. Small scope first: get the core loop working, then expand and polish.",
+      gallery: "grid",
+    },
   },
   {
     id: "1-2",
     slug: "body-count",
     name: "Body Count: Shibuya Crossing",
+    hook: "A Crowd-Spotting Game on Shibuya's Busiest Crossing",
     blurb:
-      "A crowd-spotting casual game on Shibuya's rush-hour crossing. Read the target's hair, shirt, pants, and bag, tap the one person who matches, and hit each wave's score before your catches run out.",
+      "Rush hour on Shibuya's crossing, and somewhere in the crowd is the one person you're looking for. Read the target's hair, shirt, pants, and bag, then tap to catch them before they walk off screen. Every wave brings a bigger, faster crowd and more traits to match. Clear the score before your catches run out, and pick upgrades between waves to keep your combo alive.",
     genre: "Casual / Arcade",
     engine: "Unity",
     platforms: "iOS",
@@ -480,18 +606,46 @@ export const STAGES: Stage[] = [
     team: "Team of 4",
     jam: "Very Disco Game Jam Vol. 3 (Apple Developer Academy across Asia Pacific) · theme \"Compact\"",
     award: "6th out of 42 entries",
+    achievements: ["6th overall out of 42 entries", "4th in Core Loop", "4th in Distinctly Apple"],
     status: "Done",
     year: "Sep 2026",
-    cover: "/project-media/GD/bc_cover.png",
+    cover: "/project-media/GD/body_count_cover.jpg",
+    logo: "/project-media/GD/bc_cover.png",
+    video: "/project-media/GD/body_count_trailer.mp4",
+    shots: ["/project-media/GD/body_count_ss.png", "/project-media/GD/body_count_leaderboard.PNG"],
     play: "https://batangkayu.itch.io/body-count-shibuya-crossing",
     testflight: "https://testflight.apple.com/join/7S21PHFq",
+    sheet: {
+      role: "I made the music and programmed a big share of the game, in a team of four.",
+      contribution: [
+        { title: "Music", body: "Funk jazz and lo-fi jazz made in GarageBand. On pause or the upgrade screen, a deep-sea filter kicks in and only the melody stays." },
+        { title: "Waves and upgrades", body: "Each wave scales crowd size, speed, and traits to match (1 up to all 4), with Health, Multiplier, Combo Bonus, and Combo Decay Time upgrades between waves." },
+        { title: "Game feel", body: "Layered visual, audio, and haptic feedback on catches, refined as we playtested." },
+        { title: "Playtest-driven redesign", body: "When playtesters couldn't read the target while the crowd moved, we rebuilt it as four trait slots you take in at a glance." },
+      ],
+      technical: [
+        { title: "A crowd that stays light", body: "Each pedestrian gets their own speed and crossing time, new ones spawn only when needed, and anyone past the bottom edge is removed. Only the people on screen exist." },
+        { title: "Distinctly Apple", body: "Core Haptics that ramp with your combo, the native Share Sheet with a run screenshot, and GameKit leaderboards." },
+        { title: "Combo system", body: "Combo Bonus and Combo Decay Time set how long a streak lasts, and haptics ramp with the combo, so a streak is felt as well as seen." },
+        { title: "Accessibility", body: "Colorblind Assist pairs colors with shape icons, Reduce Motion cuts the shake and confetti, and text size and audio levels are adjustable." },
+      ],
+      gallery: "phones",
+      shots: [
+        "/project-media/GD/body_count_phone_1.webp",
+        "/project-media/GD/body_count_phone_2.webp",
+        "/project-media/GD/body_count_phone_3.webp",
+        "/project-media/GD/body_count_phone_4.webp",
+      ],
+      learned: "Playtesters struggled to read the target as a sentence while the crowd moved, so we redesigned it as four trait slots you take in at a glance. It was also my first time realizing how rapid playtesting can make a game better. Judges still found the goal and the heart loss unclear. Next time I'd work on cohesion and the core loop first, because those are where it fell short.",
+    },
   },
   {
     id: "1-4",
     slug: "green-sapphire",
     name: "Green Sapphire",
+    hook: "A Prison-Break Boss Rush with No Grind, Only Timing",
     blurb:
-      "A minimalist ASCII boss-rush game where you play as a knight trapped in a five-cell jail. Defeat the wardens, collect five green sapphires, and open the great gate to escape.",
+      "You wake on cold stone in a five-cell jail, with only a fallen knight to guide you. Read each warden's telegraph, dodge through the attack, and strike back with rapier thrusts, Blink, and wall-bouncing Ricochet. No stats, no loot, no grind: just boss fights drawn in three shades of green. Win the sapphires, open the great gate, and face the boss that fights with your own moves.",
     genre: "Action / Boss Rush",
     engine: "Unity",
     platforms: "iOS",
@@ -500,16 +654,33 @@ export const STAGES: Stage[] = [
     jam: "Challenge 6 · Apple Developer Academy",
     status: "Done",
     year: "Sep 2026",
-    cover: "/project-media/GD/green_sapphire_logo.png",
+    cover: "/project-media/GD/green_sapphire_cover.png",
+    logo: "/project-media/GD/green_sapphire_logo.png",
+    video: "/project-media/GD/green_sapphire_trailer.mp4",
+    shots: ["/project-media/GD/green_sapphire_grid.png"],
     play: "https://firanda.itch.io/green-sapphire",
     testflight: "https://testflight.apple.com/join/tEvGHRhf",
+    sheet: {
+      role: "Design and development in Unity for iOS.",
+      contribution: [
+        { title: "Combat kit", body: "Light and heavy rapier thrusts, Blink, wall-rebounding Ricochet, and an Ultimate charged by clean hits." },
+        { title: "Wardens", body: "Each warden is built around its own spatial problem: orbiting keys, a sweeping crescent blade, beam-bending crystals, and a shrinking floor." },
+        { title: "The Mirror", body: "The final boss turns your own abilities back against you." },
+      ],
+      technical: [
+        { title: "Three shades of green", body: "The whole game is drawn in ASCII glyphs in Deep Moss, Sapphire Core, and Pale Jade. With no red on screen, danger reads through motion, shape, and contrast." },
+        { title: "Timed dodge", body: "Dodging gives invulnerability frames; time it right and the game slows down for your answer." },
+      ],
+      gallery: "grid",
+    },
   },
   {
     id: "1-5",
     slug: "dont-let-anyone-win",
     name: "Don't Let Anyone Win",
+    hook: "A Lottery Game Where Nobody Is Allowed to Win",
     blurb:
-      "A puzzle comedy game where you work the night shift as a lottery operator. The draw is honest, the math is rigged: keep every claimant from winning the jackpot on your watch.",
+      "It's the night shift at the lottery office, and the ball machine draws honest numbers from 00 to 99. Your job is to make sure nobody wins. Rig the math with arithmetic punch cards, feed inconvenient paperwork to the shredder, and stall callers on the phone lines. Keep the jackpot unclaimed until the broadcast ends, and the cash is yours.",
     genre: "Puzzle / Comedy",
     engine: "Unity",
     platforms: "Browser",
@@ -519,43 +690,99 @@ export const STAGES: Stage[] = [
     status: "Done",
     year: "Nov 2026",
     cover: "/project-media/GD/dlaw_cover.png",
+    video: "/project-media/GD/dlaw_trailer.mp4",
+    shots: ["/project-media/GD/dlaw_grid.jpg"],
     wide: true,
     play: "https://firanda.itch.io/dont-let-anyone-win",
+    sheet: {
+      role: "Design and development in Unity for the browser.",
+      contribution: [
+        { title: "The inverted lottery", body: "Read the theme Lucky Number backwards: the draw is honest, and your job is to keep anyone else's number from counting." },
+        { title: "Back-office tools", body: "Arithmetic punch cards change how the drawn digits combine, the shredder destroys paperwork, and phone lines stall claimants." },
+      ],
+      technical: [
+        { title: "Fixed-canvas HUD", body: "The HUD is laid out on a fixed 640×360 canvas and scaled to the window." },
+        { title: "Phase-gated tutorial", body: "The tutorial advances by game phase and limits looks, leaning, and clicks to what the current step teaches." },
+      ],
+      gallery: "grid",
+    },
   },
   {
     id: "1-6",
     slug: "pakem-unbound",
     name: "Pakem: Unbound",
+    hook: "A Shadow-Puppet RPG Where You Rewrite the Script",
     blurb:
-      "A Wayang Kulit turn-based RPG retelling Gadjah Mada's story. The Dalang scripted your defeat into the Pakem, so flare the Blencong lamp to pause the stage and rewrite the rules yourself.",
+      "In wayang theater, the Dalang's sacred script, the Pakem, decides every story, and this one ends with your death. Play as Gadjah Mada, rising from Bhayangkara guard to Mahapatih of Majapahit, in turn-based fights on a shadow-puppet stage. When the odds turn impossible, flare the Blencong lamp to freeze the show, then swap stats, traits, and enemy moves to rewrite the rules.",
     genre: "Turn-Based RPG",
     engine: "Unity",
     platforms: "Browser",
     role: "Game Developer",
     team: "Solo",
     jam: "Game Jam Plus 2026 · themes \"Roots & Legends\", \"Rules Are Made to be Broken\", and \"Small Actions, Big Impact\"",
+    award: "Finalist",
     status: "Done",
     year: "Nov 2026",
     cover: "/project-media/GD/pakem_cover.png",
+    video: "/project-media/GD/pakem_trailer.mp4",
+    shots: ["/project-media/GD/pakem_grid.jpg"],
     play: "https://firanda.itch.io/pakem-unbound",
+    sheet: {
+      role: "Design and development in Unity for the browser.",
+      contribution: [
+        { title: "Turn-based combat", body: "Strike, Guard, Mantra, and Focus. Taking hits against impossible odds charges Willpower and Break Points." },
+        { title: "The Blencong edit mode", body: "Ignite the lamp to freeze the stage, then drag and swap stats, traits, or telegraph scrolls before the rules snap back." },
+        { title: "A stage instead of menus", body: "Every piece of UI belongs to the wayang performance: the kelir screen, the blencong lamp, and the gedebog base holding turn rods and skill scrolls." },
+      ],
+      technical: [
+        { title: "Hit-stop on unscaled time", body: "Game code runs on unscaled time, so hit-stop freezes the fight without stopping the music or UI." },
+        { title: "Gamelan from cipher scores", body: "The music is generated from kepatihan cipher scores into two seamless loops." },
+      ],
+      gallery: "grid",
+    },
   },
   {
     id: "1-7",
     slug: "whitejack",
     name: "WhiteJack",
+    hook: "A Blackjack Roguelite with a Deck Too Strong to Play",
     blurb:
-      "A reverse-blackjack roguelite where you sit down with an overpowered championship deck that keeps busting past 21. Spend your winnings between antes to shred, stamp, and sabotage your own cards until you can actually play.",
+      "You're a legendary high roller with a rigged championship deck so overpowered that almost every hand busts past 21. To win, you have to make it worse. Play three hands per ante, beat the dealer before you lose your three chips, then spend your winnings to shred, stamp, and nerf your own cards. Survive nine antes and the rule-bending boss dealers waiting at the table.",
     genre: "Roguelite / Deckbuilder",
     engine: "Unity",
     platforms: "Browser",
     role: "Game Developer",
-    team: "Solo",
     jam: "GGG Jam · theme \"Overpowered\"",
+    award: "1st overall",
+    achievements: ["1st overall", "Community Choice", "Best Art & Audio"],
     status: "Done",
     year: "Nov 2026",
     cover: "/project-media/GD/whitejack_cover.png",
+    video: "/project-media/GD/whitejack_gameplay.mp4",
+    shots: [
+      "/project-media/GD/whitejack_encounter.webp",
+      "/project-media/GD/whitejack_shop.webp",
+      "/project-media/GD/whitejack_boss.webp",
+    ],
     wide: true,
     play: "https://firanda.itch.io/whitejack",
+    sheet: {
+      role: "Design, code, and balancing in Unity, in one week.",
+      contribution: [
+        { title: "The hook", body: "Reframed the theme Overpowered as a premise: what if your deck is strong in Poker, but now you're playing Blackjack, where that strength works against you?" },
+        { title: "The De-Escalation Desk", body: "Between antes you spend winnings to shred high cards, stamp Kings down, apply nerf stickers, and unpin VIP badges." },
+        { title: "First-encounter balance", body: "In the early prototype no one got past Boss 1. Health recovery after each encounter gave players room to reach the real loop." },
+        { title: "Rapid playtesting and fixing", body: "I put the build in front of players early, watched where they got stuck, and fixed it within the same day, so the one-week jam still got several rounds of feedback." },
+      ],
+      technical: [
+        { title: "Boss rule overrides", body: "Dealer rules are structured so bosses like The Red-Suit Auditor, The Speed Dealer, and The Purist bend blackjack without breaking standard hands." },
+        { title: "Breakdown UI", body: "Each hand shows how its total was reached and which cards pushed it past 21, so a bust teaches the player what to fix in the deck." },
+        { title: "Game feel", body: "Card interactions, feedback, and pacing were the hardest part of the build, and still the area I'm sharpening." },
+        { title: "Balancing using bots", body: "Bots played the game for me, so I could tune card values, health recovery, and boss rules against many runs instead of only my own hands." },
+      ],
+      gallery: "grid",
+      learned: "I nearly gave up two days into the jam: my first idea was the same take on Overpowered many entries had, and nothing was built. Reframing the theme as a premise found the hook. Next I want to widen my game references and theme mapping so I spot stronger hooks faster.",
+    },
   },
 ];
 
