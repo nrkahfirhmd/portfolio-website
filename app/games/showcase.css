@@ -1,0 +1,938 @@
+/* /games one-pager: frosted cards on a plain light/dark page. */
+.gs {
+  /* Glass tokens (--gs-*) live in glass.css. */
+  /* home.css scopes these to .home-gallery; the contact dialog needs them here too. */
+  --gh-ink: var(--color-ink);
+  --gh-muted: var(--color-ink-muted);
+  --gh-accent: var(--gs-accent);
+  --gh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gh-pad-x: clamp(1.25rem, 4.2vw, 3.75rem);
+
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 1.25rem;
+  /* Right side wider: room for the game rail. */
+  padding: 1.25rem 3rem 1.25rem 1.25rem;
+  min-height: 100dvh;
+  background: var(--gs-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* ---------- glass ---------- */
+.gs-card,
+.gs-game {
+  position: relative;
+  background: var(--gs-glass);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid var(--gs-edge);
+  border-radius: var(--gs-radius);
+  box-shadow:
+    0 0 0 1px var(--gs-ring),
+    inset 0 1px 0 var(--gs-shine),
+    0 10px 26px -14px var(--gs-shadow);
+  padding: 2rem;
+}
+
+/* Only the unprefixed property: Lightning CSS keeps just one of the pair, and adds the prefix itself. */
+@supports not (backdrop-filter: blur(1px)) {
+  .gs-card,
+  .gs-game {
+    background: var(--gs-glass-strong);
+  }
+}
+
+/* ---------- sidebar ---------- */
+/* At least one viewport tall (minus page padding); the name card absorbs the
+   spare height, and the column grows past it if content needs to. */
+.gs-side {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: calc(100dvh - 2.5rem);
+}
+.gs-name {
+  flex: 1 0 auto;
+}
+/* Pin only when the whole column fits; a taller pinned column hides its bottom. */
+@media (min-height: 760px) {
+  .gs-side {
+    position: sticky;
+    top: 1.25rem;
+  }
+}
+.gs-side .gs-card {
+  padding: 1rem 1.25rem;
+}
+
+.gs-name {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  text-align: center;
+  transition: background-color 150ms ease;
+}
+.gs-name:hover {
+  background: var(--gs-glass-strong);
+}
+/* The About sheet's <dialog> sits inside the centered name card; don't inherit that. */
+.gs-name .jr-dialog {
+  text-align: start;
+}
+/* About sheet motion (this page only; the Journey sheet keeps its plain fade).
+   Opening: the sheet rises in, then its sections float up one after another.
+   Closing: the sheet sinks and fades (allow-discrete keeps it rendered until done). */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-name .jr-dialog {
+    transform: translateY(2.5rem);
+    transition:
+      opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      display 520ms allow-discrete,
+      overlay 520ms allow-discrete;
+  }
+  .gs-name .jr-dialog[open] {
+    transform: none;
+  }
+  @starting-style {
+    .gs-name .jr-dialog[open] {
+      transform: translateY(2.5rem);
+    }
+  }
+  .gs-name .jr-dialog[open] .jr-dialog-body > * {
+    animation: gs-rise 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .gs-name .jr-dialog[open] .jr-dialog-body > :nth-child(2) { animation-delay: 60ms; }
+  .gs-name .jr-dialog[open] .jr-dialog-body > :nth-child(3) { animation-delay: 120ms; }
+  .gs-name .jr-dialog[open] .jr-dialog-body > :nth-child(4) { animation-delay: 180ms; }
+  .gs-name .jr-dialog[open] .jr-dialog-body > :nth-child(n + 5) { animation-delay: 240ms; }
+  /* The cover also settles from a slight zoom. */
+  .gs-name .jr-dialog[open] .jr-dialog-cover-img {
+    animation: gs-settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes gs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes gs-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* Experience timeline in the About sheet: a dot per role, joined by a line. */
+.gs-timeline {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 0.5rem;
+}
+.gs-timeline li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.gs-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gs-accent);
+}
+/* The line runs from this dot down to the next one. */
+.gs-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: -2.25rem;
+  left: 4.5px;
+  width: 1px;
+  background: var(--color-ink-faint);
+}
+.gs-tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.gs-tl-head h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.gs-tl-when {
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+.gs-tl-role {
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+.gs-tl-role span {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+.gs-tl-summary {
+  margin-top: 0.6rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+/* An odd last value card takes the full row instead of sitting alone. */
+.gs-name .jr-points li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+/* Invisible button stretched over the name card; opens the About sheet. */
+.gs-name-open {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.gs-name-open:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 3px;
+}
+
+/* Green role line under the name, like the header's "Software Engineer". */
+.gs-role {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--gs-accent);
+}
+.gs-name h1 {
+  font-family: var(--font-brand), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.gs-bio {
+  font-size: 0.975rem;
+  line-height: 1.5;
+}
+.gs-bio a {
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-ink-faint);
+  text-underline-offset: 3px;
+}
+
+/* Two-up rows: contact actions, then clock + theme. */
+.gs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.gs-row-clock {
+  grid-template-columns: 1fr 84px;
+}
+
+.gs-action {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--gs-label);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.gs-action-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.gs-action-note {
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+}
+.gs-action:hover {
+  color: var(--gs-accent);
+  background: var(--gs-glass-strong);
+}
+/* Contrast button: solid accent fill so it reads as the primary action. */
+.gs-action-ext,
+.gs-side .gs-action-ext {
+  background: var(--gs-accent);
+  border-color: var(--gs-accent);
+  color: var(--gs-page);
+}
+.gs-action-ext .gs-action-note {
+  color: inherit;
+  opacity: 0.75;
+}
+.gs-action-ext:hover,
+.gs-side .gs-action-ext:hover {
+  background: var(--gs-accent);
+  color: var(--gs-page);
+  filter: brightness(1.1);
+}
+
+/* Pill under the role line: solid accent, tells the name card opens the About sheet. */
+.gs-name-hint {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--gs-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--gs-page);
+  transition: filter 150ms ease;
+}
+.gs-name:hover .gs-name-hint {
+  filter: brightness(1.1);
+}
+
+.gs-side .gs-theme {
+  padding: 0;
+  overflow: hidden;
+}
+/* The site's toggle, stretched to fill its card. */
+/* .gs prefix: outranks home.css's header styles, dark-mode ones included. */
+.gs .gs-theme .gh-theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.gs .gs-theme .gh-theme-toggle:hover {
+  color: var(--gs-accent);
+  box-shadow: none;
+  background: var(--gs-glass-strong);
+}
+.gs .gs-theme .gh-theme-toggle:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: -4px;
+  border-radius: var(--gs-radius);
+}
+.gs-theme svg {
+  width: 24px;
+  height: 24px;
+}
+
+.gs-clock {
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.gs-clock .clock {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 0.5rem;
+}
+.gs-clock .clock-input {
+  field-sizing: content;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--color-ink-muted);
+}
+.gs-clock .clock-input:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+.gs-lists h2 {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.gs-lists li {
+  color: var(--color-ink-muted);
+  font-size: 0.925rem;
+  line-height: 1.65;
+}
+
+/* Avatar under the sidebar cards: no card, the face centred in a circle. */
+.gs-copy {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+.gs-copy-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: light-dark(var(--primitive-color-white), var(--primitive-color-ink-100));
+  box-shadow: 0 0 0 1px var(--gs-ring);
+}
+.gs-copy-avatar img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+/* Toolkit: logo chips. Socials: icon-only links (see .gs-social-row). */
+.gs-logos h2 {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.gs-logos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.gs-logos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--gs-radius-inner);
+  background: var(--gs-glass-strong);
+  box-shadow: 0 1px 3px var(--gs-lift);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gs-label);
+}
+.gs-logos svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-ink);
+}
+.gs-social-row {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: -0.5rem;
+}
+.gs-social-row svg {
+  color: inherit;
+}
+.gs .gs-social-row .gh-social-link:hover {
+  color: var(--gs-accent);
+}
+.gs-bio a:hover,
+.gs-lists a:hover {
+  color: var(--gs-accent);
+  text-decoration-color: var(--gs-accent);
+}
+
+/* ---------- game cards ---------- */
+.gs-feed,
+.gs-list {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.gs-game {
+  min-width: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gs-game:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--gs-ring),
+    inset 0 1px 0 var(--gs-shine),
+    0 16px 32px -14px var(--gs-shadow);
+}
+.gs-game h2 {
+  font-family: var(--font-brand), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.gs-game time {
+  flex: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--gs-radius-inner);
+  background: var(--gs-glass-strong);
+  box-shadow: 0 1px 3px var(--gs-lift);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--gs-label);
+  white-space: nowrap;
+}
+/* One-line headline between the name and the description. */
+.gs-hook {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.gs-tagline {
+  margin-top: 0.5rem;
+  max-width: 62ch;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.gs-genre {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--gs-label);
+}
+.gs-role-line {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+/* Jam and theme: label column, then the value. */
+.gs-jam {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.gs-jam dt {
+  color: var(--color-ink-muted);
+}
+.gs-jam dd {
+  color: var(--gs-label);
+}
+/* Date chip, then placements as small green chips. */
+.gs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+.gs-chips time {
+  display: block;
+}
+.gs-win {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--gs-radius-inner);
+  background: color-mix(in srgb, var(--gs-accent) 12%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gs-accent);
+}
+/* Badge sitting on the featured card's top-right edge. */
+.gs-featured {
+  position: absolute;
+  top: 0;
+  right: 1.5rem;
+  z-index: 1;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--gs-accent);
+  color: light-dark(var(--primitive-color-white), var(--primitive-color-ink-950));
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 14px -8px var(--gs-accent);
+}
+/* Featured cards: green-tinted glass, accent edge and glow. */
+.gs-game[data-featured] {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--gs-accent) 14%, transparent), transparent 55%),
+    var(--gs-glass);
+  border-color: color-mix(in srgb, var(--gs-accent) 55%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gs-accent) 30%, transparent),
+    inset 0 1px 0 var(--gs-shine),
+    0 14px 40px -16px color-mix(in srgb, var(--gs-accent) 45%, transparent);
+}
+.gs-game[data-featured]:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gs-accent) 45%, transparent),
+    inset 0 1px 0 var(--gs-shine),
+    0 20px 48px -16px color-mix(in srgb, var(--gs-accent) 55%, transparent);
+}
+
+.gs-shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--gs-radius-inner);
+  overflow: hidden;
+  background: var(--gs-glass-strong);
+  box-shadow: 0 0 0 1px var(--gs-ring);
+}
+.gs-shot img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gs-shot:hover img {
+  transform: scale(1.03);
+}
+.gs-shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gs-shot [data-active] {
+  transition: transform 0.5s ease, opacity 0.6s ease;
+}
+.gs-shot [data-active="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.gs-thumb-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.35rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+}
+.gs-thumb {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.gs-thumb:hover,
+.gs-thumb[aria-pressed="true"] {
+  opacity: 1;
+}
+.gs-thumb[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px currentColor;
+}
+.gs-thumb:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.gs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- card: facts beside shots ---------- */
+.gs-list {
+  container-type: inline-size;
+}
+.gs-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) 3fr;
+  gap: 1.75rem;
+  padding: 1.5rem;
+}
+.gs-split-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.gs-split h2 {
+  margin-top: 0.75rem;
+}
+.gs-split .gs-links {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+@container (max-width: 700px) {
+  .gs-split {
+    grid-template-columns: 1fr;
+  }
+  .gs-split-info {
+    order: 1;
+  }
+}
+
+.gs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-weight: 500;
+}
+.gs-links a,
+.gs-links .gs-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--gs-radius-inner);
+  background: var(--gs-glass-strong);
+  box-shadow: 0 1px 3px var(--gs-lift);
+  font-size: 0.84375rem;
+  color: var(--gs-label);
+  transition: color 150ms ease;
+}
+.gs-links .gs-more {
+  font: inherit;
+  font-size: 0.84375rem;
+  cursor: pointer;
+}
+.gs-links a:hover,
+.gs-links .gs-more:hover {
+  color: var(--gs-accent);
+}
+/* The main action: solid green, like the contact form's Send button. */
+.gs .gs-links .gs-play {
+  background: var(--gs-accent);
+  color: light-dark(var(--primitive-color-white), var(--primitive-color-ink-950));
+  font-weight: 600;
+  box-shadow: 0 1px 3px var(--gs-lift), 0 8px 18px -10px var(--gs-accent);
+  transition: background-color 150ms ease;
+}
+.gs .gs-links .gs-play:hover {
+  color: light-dark(var(--primitive-color-white), var(--primitive-color-ink-950));
+  background: color-mix(in srgb, var(--gs-accent) 85%, light-dark(black, white));
+}
+
+/* ---------- game rail: right-edge ticks, one per card ---------- */
+.gs-game {
+  scroll-margin-top: 1.25rem;
+}
+.gs-rail {
+  position: fixed;
+  top: 50%;
+  right: 0.75rem;
+  z-index: 10;
+  transform: translateY(-50%);
+}
+.gs-rail ul {
+  display: grid;
+  justify-items: end;
+}
+.gs-rail a {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  width: 28px;
+  height: 18px;
+}
+/* The tick itself: full length 22px, scaled down to 14px at rest (transform, not width). */
+.gs-rail a::after {
+  content: "";
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-ink-faint);
+  transform: scaleX(0.64);
+  transform-origin: right center;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+.gs-rail a:hover::after,
+.gs-rail a:focus-visible::after {
+  transform: none;
+  background: var(--gs-accent);
+}
+.gs-rail a[aria-current]::after {
+  transform: none;
+  background: var(--color-ink);
+}
+/* Name tooltip, in the header nav pill's glass. */
+.gs-rail-label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--gs-radius-inner);
+  background: var(--gs-glass);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid var(--gs-edge);
+  box-shadow:
+    0 0 0 1px var(--gs-ring),
+    0 10px 26px -14px var(--gs-shadow);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, -50%);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.gs-rail a:hover .gs-rail-label,
+.gs-rail a:focus-visible .gs-rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.gs-rail a:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.gs-rail) {
+    scroll-behavior: smooth;
+  }
+}
+
+.gs a:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-game,
+  .gs-action,
+  .gs-name-hint,
+  .gs-links a,
+  .gs-shot img,
+  .gs-shot [data-active],
+  .gs-thumb { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .gs-rail {
+    display: none;
+  }
+  .gs {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .gs-side {
+    position: static;
+    min-height: 0;
+  }
+  .gs-feed,
+  .gs-list {
+    gap: 1rem;
+  }
+  .gs-card,
+  .gs-split {
+    padding: 1.25rem;
+  }
+}
+
+/* Clicking anywhere on a card opens its case study: the Case study button's
+   hit area is stretched over the card; links and thumbnails sit above it. */
+.gs-links .gs-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--gs-radius);
+}
+.gs-game a,
+.gs-game .gs-thumb {
+  position: relative;
+  z-index: 2;
+}
+
+/* Sheets on /games rise in as they fade; closing reverses it. */
+@media (prefers-reduced-motion: no-preference) {
+  .gs .jr-dialog {
+    transform: translateY(2.5rem) scale(0.98);
+    transition:
+      opacity 320ms var(--gh-ease),
+      transform 420ms var(--gh-ease),
+      display 420ms allow-discrete,
+      overlay 420ms allow-discrete;
+  }
+  .gs .jr-dialog[open] {
+    transform: none;
+  }
+  @starting-style {
+    .gs .jr-dialog[open] {
+      transform: translateY(2.5rem) scale(0.98);
+    }
+  }
+}
+
+/* Reel gallery in the Playdissected sheet: four columns, covers with a view count. */
+.gs-reels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.gs-reel {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 0.6rem;
+}
+.gs-reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+.gs-reel:hover img {
+  transform: scale(1.04);
+}
+.gs-reel-views {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem 0.5rem 0.4rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gs-reel img { transition: none; }
+}
+
+/* Screenshots at the end of a case-study sheet: first one full width, the rest in pairs. */
+.gs-sheet-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.gs-sheet-shots li:first-child {
+  grid-column: 1 / -1;
+}
+.gs-sheet-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+
+/* Team size under the role title in a case-study sheet. */
+.gs-sheet-team {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+/* Phone screenshots: four equal columns, two rows on narrow screens. */
+.gs-sheet-shots--phones {
+  grid-template-columns: repeat(4, 1fr);
+}
+.gs-sheet-shots--phones li:first-child {
+  grid-column: auto;
+}
+@media (max-width: 560px) {
+  .gs-sheet-shots--phones {
+    grid-template-columns: 1fr 1fr;
+  }
+}

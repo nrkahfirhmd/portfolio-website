@@ -9,6 +9,8 @@ export type Stage = {
   slug: string;
   name: string;
   blurb: string;
+  /** One-line headline on /games, shown above the blurb. */
+  hook?: string;
   genre?: string;
   engine?: string;
   platforms?: string;
@@ -17,10 +19,14 @@ export type Stage = {
   /** Jam or event it was made for. */
   jam?: string;
   award?: string;
+  /** All placements, shown on /games; defaults to `award` alone. */
+  achievements?: string[];
   status: string;
   year?: string;
   /** Front art (the piece, poster, or album art); remote hosts must be allowed in next.config.ts. */
   cover?: string;
+  /** Screenshots in public/, shown on /games; falls back to the cover. */
+  shots?: string[];
   /** Blurred backdrop; falls back to the cover. */
   bg?: string;
   /** Video in public/; plays on a wide tile's screen. */
@@ -39,6 +45,18 @@ export type Stage = {
   /** GitHub repo under PERSON.github. */
   repo?: string;
   locked?: boolean;
+  /** The /games case-study sheet; the description is `blurb`, the role line is `role` and `team`. */
+  sheet?: {
+    /** What I did, in a sentence or two, under the role line. */
+    role: string;
+    contribution: { title: string; body: string }[];
+    technical: { title: string; body: string }[];
+    learned?: string;
+    /** Ends the sheet with the play buttons, then screenshots: "grid" (landscape) or "phones" (portrait, side by side). */
+    gallery?: "grid" | "phones";
+    /** Sheet-only screenshots; defaults to the game's `shots`. */
+    shots?: string[];
+  };
 };
 
 /** Library order: newest first, the newest with cover art leading, locked teasers last. */

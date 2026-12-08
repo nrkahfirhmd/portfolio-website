@@ -1,10 +1,15 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ThemeToggle } from "./theme-toggle";
 
-/** Header "Work With Me" CTA + native modal <dialog> contact form. */
-export function WorkWithMeButton() {
+/** Contact CTA + native modal <dialog> form; the header uses the defaults. */
+export function WorkWithMeButton({
+  label = "Work With Me",
+  className = "gh-cta",
+}: {
+  label?: string;
+  className?: string;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const baseId = useId();
 
@@ -72,17 +77,14 @@ export function WorkWithMeButton() {
 
   return (
     <>
-      <div className="gh-header-actions">
-        <ThemeToggle />
-        <button
-          type="button"
-          className="gh-cta"
-          aria-haspopup="dialog"
-          onClick={open}
-        >
-          Work With Me
-        </button>
-      </div>
+      <button
+        type="button"
+        className={className}
+        aria-haspopup="dialog"
+        onClick={open}
+      >
+        {label}
+      </button>
 
       <dialog
         ref={dialogRef}

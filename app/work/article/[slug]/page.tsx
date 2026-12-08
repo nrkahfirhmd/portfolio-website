@@ -14,6 +14,8 @@ import { StoryNav } from "@/app/story/story-nav";
 import "@/app/games/games.css";
 import "@/app/home.css";
 import "@/app/story/story.css";
+import "@/app/games/glass.css";
+import "@/app/games/devlog-glass.css";
 
 /** One page per software project (the write-up only where one exists) and per game devlog. */
 export function generateStaticParams() {
@@ -66,7 +68,7 @@ export default async function ArticlePage({ params }: PageProps<"/work/article/[
 
   return (
     <PageTransition>
-      <div className="home-gallery st-page">
+      <div className={isProject ? "home-gallery st-page" : "home-gallery st-page st-glass"}>
         <SiteHeader active="/work" />
 
         <main className="st-main">

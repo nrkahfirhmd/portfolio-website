@@ -1,13 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { DioramaLayers } from "./diorama-layers";
 import { PortraitToggle } from "./portrait-toggle";
 import { HomeFooter } from "./site-footer";
 import { SiteHeader } from "@/app/site-header";
 
-interface FeaturedLayer {
+export interface FeaturedLayer {
   src: string;
   width: number;
   height: number;
@@ -212,39 +212,7 @@ export function GalleryHome({
                         className="gh-diorama-card"
                       >
                         <div className="gh-diorama-stage">
-                          {item.layers.map((layer) => (
-                            <span
-                              key={layer.src}
-                              className="gh-diorama-layer"
-                              style={
-                                {
-                                  left: layer.left,
-                                  top: layer.top,
-                                  width: layer.w,
-                                  zIndex: layer.z,
-                                  "--r": layer.r,
-                                  "--hx": layer.hx,
-                                  "--hy": layer.hy,
-                                  "--hr": layer.hr,
-                                } as React.CSSProperties
-                              }
-                            >
-                              <Image
-                                src={layer.src}
-                                alt=""
-                                width={layer.width}
-                                height={layer.height}
-                                sizes="(max-width: 640px) 84vw, 520px"
-                                className="gh-diorama-img"
-                                style={
-                                  layer.pixelated
-                                    ? { imageRendering: "pixelated" }
-                                    : undefined
-                                }
-                                priority={!isClone}
-                              />
-                            </span>
-                          ))}
+                          <DioramaLayers layers={item.layers} priority={!isClone} />
 
                           <span
                             className="gh-diorama-tag"

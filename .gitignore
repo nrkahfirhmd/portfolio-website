@@ -43,3 +43,6 @@ next-env.d.ts
 /.claude
 /.commandcode
 /.impeccable
+
+# Personal CVs (source + PDFs)
+/cv/
