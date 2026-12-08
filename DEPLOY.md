@@ -184,3 +184,35 @@ curl -I http://127.0.0.1:3000  # 200
 Once key login works for your own user, edit `/etc/ssh/sshd_config`, set
 `PasswordAuthentication no`, then `systemctl restart ssh`. Keep your current session open
 and test a new login before closing it.
+
+## games.example.com (second site, same app)
+
+`proxy.ts` makes `games.<domain>` serve only `/games`, and the main domain redirect `/games` to it.
+Next can't rewrite `/` to `/games` itself behind nginx, so nginx does it.
+
+1. DNS: `A` record `games` -> `SERVER_IP`.
+2. Add `/etc/nginx/sites-available/games`, link it into `sites-enabled`, then `nginx -t && systemctl reload nginx`.
+   The `Host` header must reach Next: `proxy.ts` tells the two sites apart by it.
+
+```nginx
+server {
+    listen 80;
+    server_name games.example.com;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+
+    # The root shows the games page; /games itself is not a public URL here.
+    location = /      { proxy_pass http://127.0.0.1:3000/games; }
+    location = /games { return 301 /; }
+    location /        { proxy_pass http://127.0.0.1:3000; }
+}
+```
+
+3. HTTPS: `certbot --nginx -d games.example.com --redirect`. Certbot adds its own `listen 443` block;
+   check it kept the three `location` lines.
