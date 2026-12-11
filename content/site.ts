@@ -19,6 +19,8 @@ import type { IconName } from "@/app/socials";
 /** The site's public origin: canonical URLs, Open Graph and the sitemap. Set SITE_URL where the site is built. */
 // `||`, not `??`: CI passes an empty string while the variable is unset.
 export const SITE_URL = process.env.SITE_URL || "http://localhost:3000";
+/** The games site's origin: SITE_URL with a "games." subdomain (proxy.ts serves /games there). */
+export const GAMES_URL = SITE_URL.replace(/:\/\/(www\.)?/, "://games.");
 
 export const PERSON = {
   name: "Kahfi Rahmada",

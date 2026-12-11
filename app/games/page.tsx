@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GAMES, PERSON } from "@/content/site";
+import { GAMES, GAMES_URL, PERSON } from "@/content/site";
 import "../home.css";
 import { GameRail } from "./game-rail";
 import { GameCard, Sidebar, games } from "./parts";
@@ -10,6 +10,8 @@ import "./showcase.css";
 export const metadata: Metadata = {
   title: `${PERSON.shortName} | Games`,
   description: GAMES.description,
+  // Points agents at the plain-Markdown copy of this page.
+  alternates: { types: { "text/markdown": `${GAMES_URL}/llms.txt` } },
 };
 
 export default function GamesPage() {
