@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { ABOUT, GAMES, PERSON } from "@/content/site";
+import type { Stage } from "./games";
+import { GameSheet } from "./game-sheet";
 
 /** "**bold**" spans in the About bio, as on /about. */
 function rich(text: string) {
@@ -10,6 +12,18 @@ function rich(text: string) {
     part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
   );
 }
+
+/** An experience entry as the Stage a case-study sheet reads. */
+const caseOf = (x: (typeof GAMES.about.experience)[number]): Stage => ({
+  id: x.org,
+  slug: x.org.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+  name: x.org,
+  genre: x.type,
+  blurb: x.study.blurb,
+  role: x.role,
+  status: x.when,
+  sheet: x.study,
+});
 
 /**
  * The /about page as a full-screen sheet, built like the Journey story panel
@@ -100,6 +114,11 @@ export function AboutSheet() {
                       {x.role} <span>• {x.type}</span>
                     </p>
                     <p className="gs-tl-summary">{x.summary}</p>
+                    {x.study && (
+                      <div className="gs-tl-case">
+                        <GameSheet game={caseOf(x)} label="Story" badge="Story" />
+                      </div>
+                    )}
                   </li>
                 ))}
               </ol>

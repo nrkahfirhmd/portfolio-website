@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { FOOTER, GAMES, PERSON, STAGES, STUDIO } from "@/content/site";
 import type { Stage } from "./games";
-import { BaliClock } from "../bali-clock";
 import { ICONS, SOCIALS } from "../socials";
 import { ThemeToggle } from "../theme-toggle";
 import { WorkWithMeButton } from "../work-with-me";
@@ -10,10 +9,6 @@ import { AboutSheet } from "./about-sheet";
 import { GameSheet } from "./game-sheet";
 import { BRAND_ICONS } from "./brand-icons";
 import { ShotCycle } from "./shot-cycle";
-
-// Your own itch.io page (SOCIALS), not the studio's.
-const ITCH = SOCIALS.find((s) => s.icon === "itch");
-const ITCH_ICON = ITCH?.d;
 
 /** The @playdissected channel as a Stage, so it opens in the same case-study sheet as a game. */
 const { study } = GAMES.videoEssays;
@@ -55,91 +50,79 @@ export function Sidebar({ children }: { children?: ReactNode }) {
         <p className="gs-bio">
           {GAMES.role} of <a href={STUDIO.url}>{STUDIO.name}</a>. {GAMES.summary}
         </p>
+        <p className="gs-bio gs-bio-bridge">Now I'm trying to share and deepen my knowledge through video essays in:</p>
+        <GameSheet
+          game={CHANNEL}
+          className="gs-action gs-action-ext gs-bio-cta"
+          label={
+            <span className="gs-action-label">
+              <StrokeIcon d={ICONS.instagram} />
+              {GAMES.videoEssays.handle}
+              <span className="gs-action-note">video essays</span>
+            </span>
+          }
+        >
+          <div className="gs-links">
+            <a className="gs-play" href={GAMES.videoEssays.url} target="_blank" rel="noopener noreferrer">Watch on Instagram</a>
+          </div>
+          {/* GAMES.videoEssays.reels is already most-viewed first. */}
+          <ul className="gs-reels">
+            {GAMES.videoEssays.reels.map((r) => (
+              <li key={r.url}>
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="gs-reel">
+                  <Image src={r.cover} alt={r.about} width={360} height={640} sizes="(max-width: 800px) 25vw, 11rem" />
+                  <span className="gs-reel-views">{r.views} views</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </GameSheet>
       </section>
 
       {children}
 
-      <GameSheet
-        game={CHANNEL}
-        className="gs-card gs-action gs-action-ext"
-        label={
-          <span className="gs-action-label">
-            <StrokeIcon d={ICONS.instagram} />
-            {GAMES.videoEssays.handle}
-            <span className="gs-action-note">video essays</span>
-          </span>
-        }
-      >
-        <div className="gs-links">
-          <a className="gs-play" href={GAMES.videoEssays.url} target="_blank" rel="noopener noreferrer">Watch on Instagram</a>
-        </div>
-        {/* GAMES.videoEssays.reels is already most-viewed first. */}
-        <ul className="gs-reels">
-          {GAMES.videoEssays.reels.map((r) => (
-            <li key={r.url}>
-              <a href={r.url} target="_blank" rel="noopener noreferrer" className="gs-reel">
-                <Image src={r.cover} alt={r.about} width={360} height={640} sizes="(max-width: 800px) 25vw, 11rem" />
-                <span className="gs-reel-views">{r.views} views</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </GameSheet>
-
-      <div className="gs-row">
+      <div className="gs-row gs-row-talk">
         <WorkWithMeButton label="Let's talk" className="gs-card gs-action" />
-        <a className="gs-card gs-action" href={ITCH?.href}>
-          <span className="gs-action-label">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d={ITCH_ICON} />
-            </svg>
-            itch.io
-          </span>
-        </a>
-      </div>
-
-      <div className="gs-row gs-row-clock">
-        <section className="gs-card gs-clock">
-          <BaliClock seconds />
-        </section>
         <div className="gs-card gs-theme">
           <ThemeToggle />
         </div>
       </div>
 
-      <section className="gs-card gs-logos" aria-labelledby="gs-toolkit">
-        <h2 id="gs-toolkit">Toolkit</h2>
-        <ul>
-          {GAMES.toolkit.map((t) => (
-            <li key={t}>
-              <Logo name={t} />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <section className="gs-card gs-logos gs-logos-pair" aria-label="Toolkit and socials">
+        <div aria-labelledby="gs-toolkit" role="group">
+          <h2 id="gs-toolkit">Toolkit</h2>
+          <ul>
+            {GAMES.toolkit.map((t) => (
+              <li key={t}>
+                <Logo name={t} />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <section className="gs-card gs-logos" aria-labelledby="gs-socials">
-        <h2 id="gs-socials">Socials</h2>
-        {/* Same icons and style as the site footer's social links. */}
-        <nav className="gs-social-row" aria-label="Socials">
-          {SOCIALS.filter((s) => s.icon !== "itch").map((s) => (
-            <a key={s.href} href={s.href} className="gh-social-link" aria-label={s.label} title={s.label}>
-              <StrokeIcon d={s.d} />
+        <div aria-labelledby="gs-socials" role="group">
+          <h2 id="gs-socials">Socials</h2>
+          {/* Same icons and style as the site footer's social links. */}
+          <nav className="gs-social-row" aria-label="Socials">
+            {SOCIALS.map((s) => (
+              <a key={s.href} href={s.href} className="gh-social-link" aria-label={s.label} title={s.label}>
+                <StrokeIcon d={s.d} />
+              </a>
+            ))}
+            <a href={`mailto:${FOOTER.email}`} className="gh-social-link" aria-label="Email" title={FOOTER.email}>
+              <StrokeIcon d={ICONS.email} />
             </a>
-          ))}
-          <a href={`mailto:${FOOTER.email}`} className="gh-social-link" aria-label="Email" title={FOOTER.email}>
-            <StrokeIcon d={ICONS.email} />
-          </a>
-          <a href={GAMES.cv} className="gh-social-link" aria-label="Game design CV (PDF)" title="Game design CV (PDF)" target="_blank" rel="noopener noreferrer">
-            <StrokeIcon d={ICONS.cv} />
-          </a>
-          <a href={GAMES.discord.url} className="gh-social-link" aria-label={`Discord: ${GAMES.discord.username}`} title={`Discord: ${GAMES.discord.username}`} target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d={BRAND_ICONS.Discord} />
-            </svg>
-          </a>
-        </nav>
+            <a href={GAMES.cv} className="gh-social-link" aria-label="Game design CV (PDF)" title="Game design CV (PDF)" target="_blank" rel="noopener noreferrer">
+              <StrokeIcon d={ICONS.cv} />
+            </a>
+            <a href={GAMES.discord.url} className="gh-social-link" aria-label={`Discord: ${GAMES.discord.username}`} title={`Discord: ${GAMES.discord.username}`} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d={BRAND_ICONS.Discord} />
+              </svg>
+            </a>
+          </nav>
+        </div>
       </section>
       <p className="gs-copy">
         <span className="gs-copy-avatar">
@@ -215,13 +198,18 @@ export function GameCard({ game, copy = false }: { game: Stage; copy?: boolean }
       <div className="gs-split-info">
         {/* Date, then the game's placements as green chips. */}
         <ul className="gs-chips">
-          <li><time>{game.year}</time></li>
+          {game.year && <li><time>{game.year}</time></li>}
           {(game.achievements ?? (game.award ? [game.award] : [])).map((w) => (
             <li key={w} className="gs-win">{w}</li>
           ))}
         </ul>
-        <h2>{game.name}</h2>
-        {game.genre && <p className="gs-genre">{game.genre}</p>}
+        <div className="gs-title">
+          {game.icon && <Image src={game.icon} alt="" width={64} height={64} className="gs-app-icon" />}
+          <div>
+            <h2>{game.name}</h2>
+            {game.genre && <p className="gs-genre">{game.genre}</p>}
+          </div>
+        </div>
         {game.hook && <p className="gs-hook">{game.hook}</p>}
         <p className="gs-tagline">{game.blurb}</p>
         <Facts game={game} />

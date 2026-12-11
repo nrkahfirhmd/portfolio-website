@@ -2,12 +2,17 @@
 
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
-import type { Stage } from "./games";
+import { stageBySlug, type Stage } from "./games";
 
 /** A game's case study as a full-screen sheet, built like AboutSheet (same `jr-dialog` markup). */
-export function GameSheet({ game: g, label = "Case study", className = "gs-more", children }: { game: Stage; label?: ReactNode; className?: string; children?: ReactNode }) {
+export function GameSheet({ game: g, label = "Case study", badge = "Case study", className = "gs-more", children }: { game: Stage; label?: ReactNode; badge?: string; className?: string; children?: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const close = () => dialog.current?.close();
+  const open = () => {
+    dialog.current?.showModal();
+    video.current?.play().catch(() => {}); // a blocked autoplay leaves the poster and controls
+  };
   const s = g.sheet;
   if (!s) return null;
   const phones = s.gallery === "phones";
@@ -15,11 +20,11 @@ export function GameSheet({ game: g, label = "Case study", className = "gs-more"
 
   return (
     <>
-      <button type="button" className={className} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className={className} aria-haspopup="dialog" onClick={open}>
         {label}
       </button>
 
-      <dialog ref={dialog} className="jr-dialog" aria-labelledby={titleId} onClick={(e) => e.target === e.currentTarget && close()}>
+      <dialog ref={dialog} className="jr-dialog" aria-labelledby={titleId} onClick={(e) => e.target === e.currentTarget && close()} onClose={() => video.current?.pause()}>
         <div className="jr-dialog-inner">
           <button type="button" className="jr-dialog-close" aria-label="Close" onClick={close} autoFocus>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -29,17 +34,26 @@ export function GameSheet({ game: g, label = "Case study", className = "gs-more"
 
           <article className="jr-dialog-body">
             <p className="jr-dialog-meta">
-              <span className="jr-dialog-badge">Case study</span>
+              <span className="jr-dialog-badge">{badge}</span>
               {g.year && <span className="jr-dialog-badge jr-dialog-badge--date">{g.year}</span>}
             </p>
 
             <header className="jr-dialog-head">
-              <h2 id={titleId} className="jr-dialog-title">{g.name}</h2>
-              {g.genre && <p className="jr-dialog-place">{g.genre}</p>}
+              <div className="gs-title gs-title--sheet">
+                {g.icon && <Image src={g.icon} alt="" width={72} height={72} className="gs-app-icon gs-app-icon--sheet" />}
+                <div>
+                  <h2 id={titleId} className="jr-dialog-title">{g.name}</h2>
+                  {g.genre && <p className="jr-dialog-place">{g.genre}</p>}
+                </div>
+              </div>
               {g.hook && <p className="jr-dialog-lead">{g.hook}</p>}
             </header>
 
-            {g.cover && (
+            {g.video ? (
+              <div className="jr-dialog-cover jr-dialog-cover--video">
+                <video ref={video} src={g.video} poster={g.cover} className="jr-dialog-cover-img" autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label={`${g.name} gameplay video`} />
+              </div>
+            ) : g.cover && (
               <div className="jr-dialog-cover">
                 <Image src={g.cover} alt={`${g.name} cover art`} fill sizes="(max-width: 800px) 100vw, 46rem" className="jr-dialog-cover-img" />
               </div>
@@ -92,6 +106,46 @@ export function GameSheet({ game: g, label = "Case study", className = "gs-more"
                 <div className="jr-dialog-prose">
                   <p>{s.learned}</p>
                 </div>
+              </section>
+            )}
+            {s.projects && (
+              <section className="jr-chapter">
+                <p className="jr-eyebrow-sm">Projects</p>
+                <ul className="gs-projects">
+                  {s.projects.map((slug) => {
+                    const p = stageBySlug(slug);
+                    return (
+                      <li key={slug}>
+                        <GameSheet
+                          game={p}
+                          className="gs-project"
+                          label={
+                            <>
+                              {(p.icon ?? p.logo ?? p.cover) && <Image src={(p.icon ?? p.logo ?? p.cover)!} alt="" width={64} height={64} className="gs-project-icon" />}
+                              <span className="gs-project-text">
+                                <strong>{p.name}</strong>
+                                {p.genre && <span>{p.genre}</span>}
+                                <span className="gs-project-cta">View Project Case Study →</span>
+                              </span>
+                            </>
+                          }
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+            {s.photos && (
+              <section className="jr-chapter">
+                <p className="jr-eyebrow-sm">Photos</p>
+                <ul className="jr-gallery" aria-label="Photos">
+                  {s.photos.map((src) => (
+                    <li key={src}>
+                      <Image src={src} alt="" fill sizes="(max-width: 800px) 50vw, 15rem" />
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
             {s.gallery && (

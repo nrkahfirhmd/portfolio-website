@@ -124,17 +124,18 @@
   }
 }
 
-/* Experience timeline in the About sheet: a dot per role, joined by a line. */
+/* Experience timeline in the About sheet: a dot per role, joined by a line.
+   Direct children only: each role nests its case-study sheet, whose lists must not get dots. */
 .gs-timeline {
   display: grid;
   gap: 2.25rem;
   margin-top: 0.5rem;
 }
-.gs-timeline li {
+.gs-timeline > li {
   position: relative;
   padding-left: 1.75rem;
 }
-.gs-timeline li::before {
+.gs-timeline > li::before {
   content: "";
   position: absolute;
   top: 0.45rem;
@@ -145,7 +146,7 @@
   background: var(--gs-accent);
 }
 /* The line runs from this dot down to the next one. */
-.gs-timeline li:not(:last-child)::after {
+.gs-timeline > li:not(:last-child)::after {
   content: "";
   position: absolute;
   top: 1.25rem;
@@ -228,13 +229,13 @@
   text-underline-offset: 3px;
 }
 
-/* Two-up rows: contact actions, then clock + theme. */
+/* Contact action beside the theme toggle. */
 .gs-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
-.gs-row-clock {
+.gs-row-talk {
   grid-template-columns: 1fr 84px;
 }
 
@@ -268,6 +269,16 @@
   background: var(--gs-accent);
   border-color: var(--gs-accent);
   color: var(--gs-page);
+}
+/* Video-essays button inside the bio card. */
+.gs-bio-bridge {
+  margin-top: 0.6rem;
+}
+.gs-side .gs-bio-cta {
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 1px solid var(--gs-accent);
+  border-radius: calc(var(--gs-radius) - 6px);
 }
 .gs-action-ext .gs-action-note {
   color: inherit;
@@ -331,34 +342,6 @@
   height: 24px;
 }
 
-.gs-clock {
-  display: grid;
-  place-items: center;
-  min-height: 84px;
-  font-size: 1.45rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-}
-.gs-clock .clock {
-  display: inline-flex;
-  flex-direction: row-reverse;
-  gap: 0.5rem;
-}
-.gs-clock .clock-input {
-  field-sizing: content;
-  padding: 0;
-  font: inherit;
-  background: none;
-  border: 0;
-  color: var(--color-ink-muted);
-}
-.gs-clock .clock-input:focus-visible {
-  outline: 2px solid var(--gs-accent);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-
 .gs-lists h2 {
   font-weight: 600;
   margin-bottom: 0.4rem;
@@ -388,6 +371,7 @@
   width: 24px;
   height: 24px;
   object-fit: contain;
+  pointer-events: none; /* no click-to-pause, no context menu */
 }
 /* Toolkit: logo chips. Socials: icon-only links (see .gs-social-row). */
 .gs-logos h2 {
@@ -417,8 +401,15 @@
   height: 16px;
   color: var(--color-ink);
 }
+/* Toolkit and Socials share one card, side by side. */
+.gs-logos-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
 .gs-social-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   margin-left: -0.5rem;
 }
@@ -825,6 +816,82 @@
   }
 }
 
+/* Case study button under a timeline entry in the About sheet. */
+.gs-tl-case .gs-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--gs-radius-inner);
+  background: var(--gs-accent);
+  box-shadow: 0 1px 3px var(--gs-lift);
+  font: inherit;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--gs-page);
+  cursor: pointer;
+  transition: filter 150ms ease;
+}
+.gs-tl-case .gs-more:hover {
+  filter: brightness(1.1);
+}
+
+/* Project cards in a Story sheet: icon, name, genre, link line; each opens that game's case study. */
+.gs-projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gs-projects li {
+  display: flex;
+}
+.gs-projects .gs-project {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--gs-edge);
+  border-radius: 1.5rem;
+  background: var(--gs-glass);
+  font: inherit;
+  text-align: left;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.gs-projects .gs-project:hover {
+  background: var(--gs-glass-strong);
+}
+.gs-project-icon {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.9rem;
+  object-fit: cover;
+}
+.gs-project-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  padding-right: 1.75rem;
+}
+.gs-project-text strong {
+  font-size: 1.05rem;
+}
+.gs-project-text span {
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+.gs-projects .gs-project-cta {
+  color: var(--gs-accent);
+}
+
 /* Clicking anywhere on a card opens its case study: the Case study button's
    hit area is stretched over the card; links and thumbnails sit above it. */
 .gs-links .gs-more::after {
@@ -875,8 +942,11 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: 0.6rem;
+  background: var(--gs-glass-strong);
 }
 .gs-reel img {
+  /* Positioned so it paints above the skeleton sheen. */
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -910,6 +980,10 @@
 .gs-sheet-shots li:first-child {
   grid-column: 1 / -1;
 }
+/* Several 16:9 stills sit as a 2x2; a lone grid image stays full width. */
+.gs-sheet-shots--grid li:first-child:not(:last-child) {
+  grid-column: auto;
+}
 .gs-sheet-shots img {
   display: block;
   width: 100%;
@@ -935,4 +1009,178 @@
   .gs-sheet-shots--phones {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Case-study video keeps its own 16:9 frame instead of the 7:3 cover crop. */
+.jr-dialog-cover--video {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.jr-dialog-cover--video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* App icon beside a game's name: on the card, and atop its case study. */
+.gs-title {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.gs-split .gs-title {
+  margin-top: 0.75rem;
+}
+/* The row centres the icon against name + genre, so the name brings no margin of its own. */
+.gs-split .gs-title h2 {
+  margin-top: 0;
+}
+.gs-app-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 22.37%; /* the iOS squircle's corner, near enough */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+}
+.gs-title--sheet {
+  gap: 1.1rem;
+}
+.gs-title--sheet .jr-dialog-place {
+  margin-top: 0.4rem;
+}
+.gs-app-icon--sheet {
+  width: 72px;
+  height: 72px;
+}
+
+/* ---------- glassmorphism ----------
+   The cards were already frosted, but on a plain page there was nothing to see
+   through. A slow colour field sits behind everything; cards, chips, and sheets
+   are thinner glass over it. Scoped to main.gs, so devlogs keep glass.css as is. */
+main.gs {
+  --gs-glass: light-dark(rgb(255 255 255 / 0.8), rgb(18 19 24 / 0.78));
+  --gs-glass-strong: light-dark(rgb(255 255 255 / 0.9), rgb(40 42 50 / 0.72));
+  --gs-edge: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.14));
+  --gs-ring: light-dark(rgb(15 15 20 / 0.06), rgb(0 0 0 / 0.35));
+  --gs-shine: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.14));
+  --gs-blur: blur(30px) saturate(1.1);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+/* Spectral backdrop the glass bends: a blurred conic rainbow turning slowly (::before),
+   and spectrum blobs drifting against it (::after). Transform-only motion, so the
+   compositor animates it without repainting. */
+html:has(main.gs) body::before,
+html:has(main.gs) body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+html:has(main.gs) body::before {
+  /* Oversized so the rotating square always covers the viewport. */
+  inset: -60vmax;
+  background: conic-gradient(
+    from 0deg,
+    #ff5f6d, #ffb347, #ffe66d, #7ee081, #2ec4b6, #4d96ff, #8f6bff, #e86bff, #ff5f6d
+  );
+  filter: blur(90px) saturate(1.15);
+  opacity: 0.5;
+}
+html:has(main.gs) body::after {
+  inset: -15%;
+  background:
+    radial-gradient(30% 34% at 18% 22%, rgb(77 150 255 / 0.55), transparent 70%),
+    radial-gradient(28% 32% at 82% 18%, rgb(255 95 109 / 0.5), transparent 70%),
+    radial-gradient(34% 36% at 70% 80%, rgb(46 196 182 / 0.5), transparent 70%),
+    radial-gradient(30% 34% at 24% 82%, rgb(255 179 71 / 0.5), transparent 70%),
+    radial-gradient(26% 30% at 50% 50%, rgb(143 107 255 / 0.4), transparent 70%);
+  filter: blur(40px);
+  opacity: 0.55;
+  mix-blend-mode: soft-light;
+}
+/* One page-wide backdrop: the page colour on <html>, the spectrum on <body>'s layers,
+   and nothing in between. */
+html:has(main.gs) {
+  background: var(--primitive-color-ink-100);
+}
+:root[data-theme="dark"]:has(main.gs) {
+  background: var(--primitive-color-ink-950);
+}
+html:has(main.gs) body {
+  background: transparent;
+}
+main.gs {
+  background: transparent;
+}
+:root[data-theme="dark"]:has(main.gs) body::before {
+  opacity: 0.3;
+}
+:root[data-theme="dark"]:has(main.gs) body::after {
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(main.gs) body::before {
+    animation: gs-spin 60s linear infinite;
+  }
+  html:has(main.gs) body::after {
+    animation: gs-drift 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes gs-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes gs-drift {
+  0% {
+    transform: translate3d(-4%, 3%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.12) rotate(-8deg);
+  }
+  100% {
+    transform: translate3d(-2%, -5%, 0) scale(1.05) rotate(6deg);
+  }
+}
+
+main.gs .gs-card,
+main.gs .gs-game {
+  background: linear-gradient(145deg, var(--gs-glass-strong), var(--gs-glass) 55%);
+  backdrop-filter: var(--gs-blur);
+  border-color: var(--gs-edge);
+  box-shadow:
+    0 0 0 1px var(--gs-ring),
+    inset 0 1px 0 var(--gs-shine),
+    inset 0 -1px 0 light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.04)),
+    0 18px 40px -22px var(--gs-shadow);
+}
+
+/* Sheets: frosted panels over the blurred page instead of solid white. */
+:root:root main.gs .jr-dialog {
+  background: light-dark(rgb(250 250 252 / 0.56), rgb(14 15 19 / 0.62));
+  backdrop-filter: blur(44px) saturate(1.8);
+}
+main.gs .jr-dialog::backdrop {
+  background: transparent;
+}
+:root:root main.gs .jr-points li,
+:root:root main.gs .jr-box,
+:root:root main.gs .jr-stats li,
+:root:root main.gs .jr-dialog-badge,
+:root:root main.gs .jr-dialog-close {
+  background: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06));
+  border-color: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12));
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1)),
+    0 8px 22px -16px var(--gs-shadow);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+
+/* Spectrum off for now: plain page colour. Delete this rule to bring it back. */
+html:has(main.gs) body::before,
+html:has(main.gs) body::after {
+  display: none;
 }

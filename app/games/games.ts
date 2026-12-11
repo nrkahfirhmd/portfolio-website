@@ -25,6 +25,8 @@ export type Stage = {
   year?: string;
   /** Front art (the piece, poster, or album art); remote hosts must be allowed in next.config.ts. */
   cover?: string;
+  /** Square app icon in public/, shown beside the name. */
+  icon?: string;
   /** Screenshots in public/, shown on /games; falls back to the cover. */
   shots?: string[];
   /** Blurred backdrop; falls back to the cover. */
@@ -56,6 +58,10 @@ export type Stage = {
     gallery?: "grid" | "phones";
     /** Sheet-only screenshots; defaults to the game's `shots`. */
     shots?: string[];
+    /** Slugs of games shown as project cards that open their own case study, above the photos. */
+    projects?: string[];
+    /** Photos shown under the project cards. */
+    photos?: string[];
   };
 };
 
