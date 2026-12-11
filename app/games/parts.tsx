@@ -50,7 +50,7 @@ export function Sidebar({ children }: { children?: ReactNode }) {
         <p className="gs-bio">
           {GAMES.role} of <a href={STUDIO.url}>{STUDIO.name}</a>. {GAMES.summary}
         </p>
-        <p className="gs-bio gs-bio-bridge">Now I'm trying to share and deepen my knowledge through video essays in:</p>
+        <p className="gs-bio gs-bio-bridge">Now I&apos;m trying to share and deepen my knowledge through video essays in:</p>
         <GameSheet
           game={CHANNEL}
           className="gs-action gs-action-ext gs-bio-cta"
