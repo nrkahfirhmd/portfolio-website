@@ -25,6 +25,8 @@ export type Stage = {
   year?: string;
   /** Front art (the piece, poster, or album art); remote hosts must be allowed in next.config.ts. */
   cover?: string;
+  /** Optional object-position for the sheet cover image (e.g. "center 44%"). */
+  coverPosition?: string;
   /** Square app icon in public/, shown beside the name. */
   icon?: string;
   /** Screenshots in public/, shown on /games; falls back to the cover. */
@@ -51,7 +53,11 @@ export type Stage = {
   sheet?: {
     /** What I did, in a sentence or two, under the role line. */
     role: string;
+    /** Optional heading override for the contribution section (defaults to "My contribution"). */
+    contributionLabel?: string;
     contribution: { title: string; body: string }[];
+    /** Optional heading override for the technical section (defaults to "Technical highlights"). */
+    technicalLabel?: string;
     technical: { title: string; body: string }[];
     learned?: string;
     /** Ends the sheet with the play buttons, then screenshots: "grid" (landscape) or "phones" (portrait, side by side). */

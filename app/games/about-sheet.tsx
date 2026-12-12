@@ -20,9 +20,15 @@ const caseOf = (x: (typeof GAMES.about.experience)[number]): Stage => ({
   name: x.org,
   genre: x.type,
   blurb: x.study.blurb,
+  cover: "cover" in x.study ? x.study.cover : undefined,
+  coverPosition: "coverPosition" in x.study ? x.study.coverPosition : undefined,
   role: x.role,
   status: x.when,
-  sheet: x.study,
+  sheet: {
+    contributionLabel: "How I worked",
+    technicalLabel: "Design and Engineering",
+    ...x.study,
+  },
 });
 
 /**

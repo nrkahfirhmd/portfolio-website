@@ -55,7 +55,14 @@ export function GameSheet({ game: g, label = "Case study", badge = "Case study",
               </div>
             ) : g.cover && (
               <div className="jr-dialog-cover">
-                <Image src={g.cover} alt={`${g.name} cover art`} fill sizes="(max-width: 800px) 100vw, 46rem" className="jr-dialog-cover-img" />
+                <Image
+                  src={g.cover}
+                  alt={`${g.name} cover art`}
+                  fill
+                  sizes="(max-width: 800px) 100vw, 46rem"
+                  className="jr-dialog-cover-img"
+                  style={g.coverPosition ? { objectPosition: g.coverPosition } : undefined}
+                />
               </div>
             )}
 
@@ -77,7 +84,7 @@ export function GameSheet({ game: g, label = "Case study", badge = "Case study",
             </section>
 
             <section className="jr-chapter">
-              <p className="jr-eyebrow-sm">My contribution</p>
+              <p className="jr-eyebrow-sm">{s.contributionLabel ?? "My contribution"}</p>
               <ul className="jr-points">
                 {s.contribution.map((p) => (
                   <li key={p.title}>
@@ -89,7 +96,7 @@ export function GameSheet({ game: g, label = "Case study", badge = "Case study",
             </section>
 
             <section className="jr-chapter">
-              <p className="jr-eyebrow-sm">Technical highlights</p>
+              <p className="jr-eyebrow-sm">{s.technicalLabel ?? "Technical highlights"}</p>
               <ul className="jr-points">
                 {s.technical.map((p) => (
                   <li key={p.title}>
