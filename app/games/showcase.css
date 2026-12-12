@@ -846,7 +846,7 @@ main.gs .gs-game[data-featured]:hover {
   padding: 0;
   list-style: none;
 }
-.gs-projects li {
+.gs-projects > li {
   display: flex;
 }
 .gs-projects .gs-project {
@@ -1177,6 +1177,12 @@ main.gs .jr-dialog::backdrop {
     inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1)),
     0 8px 22px -16px var(--gs-shadow);
   backdrop-filter: blur(18px) saturate(1.6);
+}
+:root:root main.gs .jr-dialog-close:hover,
+:root:root main.gs .jr-dialog-close:focus-visible {
+  background: light-dark(var(--primitive-color-zinc-950), var(--primitive-color-zinc-100));
+  border-color: light-dark(var(--primitive-color-zinc-950), var(--primitive-color-zinc-100));
+  color: light-dark(var(--primitive-color-site-white), var(--primitive-color-night-ink));
 }
 
 /* Spectrum off for now: plain page colour. Delete this rule to bring it back. */
